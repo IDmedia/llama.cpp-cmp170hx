@@ -17,14 +17,18 @@ ARG UBUNTU_VERSION=24.04
 FROM docker.io/node:24 AS src
 ARG UPSTREAM_REF=master
 RUN git clone --depth 1 --branch "${UPSTREAM_REF}" https://github.com/ggml-org/llama.cpp /src
-WORKDIR /src/tools/ui
-RUN npm ci && npm run build
+# The UI lives in ui/apps/chat since v1.0.0 (it compiles ui/lib/* from source next to it), in tools/ui before.
+# CMake embeds the dist/ built here.
+RUN if [ -d /src/ui/apps/chat ]; then cd /src/ui/apps/chat; else cd /src/tools/ui; fi \
+    && npm ci && LLAMA_BUILD_NUMBER="${UPSTREAM_REF}" npm run build
 
 # --- build ---
 FROM docker.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_VERSION} AS build
+# GCC 14 as host compiler, like upstream's own CUDA image since v1.x.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends build-essential cmake git libssl-dev libgomp1 \
+    && apt-get install -y --no-install-recommends build-essential gcc-14 g++-14 cmake git libssl-dev libgomp1 \
     && rm -rf /var/lib/apt/lists/*
+ENV CC=gcc-14 CXX=g++-14 CUDAHOSTCXX=g++-14
 COPY --from=src /src /src
 WORKDIR /src
 RUN cmake -B build \
