@@ -41,6 +41,10 @@ run 3:           prefill   ...
 average (2):     prefill   ...
 ```
 
+For agent-sized prompts, make a second file the same way from about 120 KB of source code (roughly 30k tokens),
+save it as `./models/bench-prompt-32k.json` and run `PROMPT=/models/bench-prompt-32k.json ./bench.sh 6`. Prefill
+speed on long prompts is what an agent waits for on every uncached turn.
+
 `./bench.sh 5` does more runs. Runs that generated fewer tokens than `n_predict` are flagged and left out of the
 average. With MTP enabled each run also shows how many drafted tokens were accepted, e.g.
 `draft 180/300 accepted (60%)`. Generation speed then varies a lot more between runs, so use 6 or more. Under the hood each run is:

@@ -3,8 +3,8 @@
 # Model:  UD-IQ4_XS, 93.7 GB on disk. 28.8 GB n-gram table stays in system RAM (input tensor,
 #         a few KB read per token). The remaining ~65 GB of layers and experts now fit in VRAM
 #         across both cards, so nothing runs on the CPU and PCIe Gen2 x8 barely matters.
-# GPU 0:  gets ~80% of the model (+ KV cache). GPU 1 holds the rest plus the MTP draft head and
-#         mmproj, leaving ~50 GB free for speaches / comfy.
+# GPU 0:  gets ~80% of the model (+ KV cache) and is full (~62.5 of 64 GB). GPU 1 holds the rest plus the MTP
+#         draft head and mmproj (~28.5 GB), leaving ~35 GB for speaches / ComfyUI: run those on GPU 1.
 # Access: only on llm_backend, at http://llama-server:8080 (Bifrost provider "llamacpp").
 #
 # First run:
