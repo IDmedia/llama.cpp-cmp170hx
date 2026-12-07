@@ -67,7 +67,7 @@ services:
       # Most layers are linear attention, so a slot can only rewind to a saved checkpoint, not to any token.
       # More checkpoints (default 8) = more places to resume from when a prompt differs near the end.
       - --ctx-checkpoints
-      - '32'
+      - '8'
       # Prompts pushed out of a slot are kept in system RAM (MiB) and restored when the chat comes back,
       # instead of being read again. Look for "cache state" lines in the log. 4 GB, was 16: the host has no swap, and with ComfyUI
       # holding its models the server ran out of memory (2026-11-14).
